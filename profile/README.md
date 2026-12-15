@@ -1,58 +1,92 @@
 # AtomGradient ⚡
 
-> **Private AI that lives on your device** — We build the full stack for on-device AI: from the inference engine to the app you ship.
+> **Continual-learning memory for any cloud or local model — plus 4-modality native inference on the edge.**
 
 *They said weights are frozen. We made them grow with you.*
 
-**AI Models That Grow for You.** A model born for you. No matter how time passes or the world changes, it is your most faithful companion — facing the world as you do, learning and growing together, never leaving your side.
+**AI Models That Grow for You.** A model born for you. No matter how time passes or the world changes, it is your most faithful companion — facing the world as you do, learning and growing together across sessions, model upgrades, and devices, while keeping your sovereign memory encrypted under your control.
 
-🌐 [atomgradient.com](https://atomgradient.com) · 📖 [Developer Docs](https://www.atomgradient.com/en/developers)
+🌐 [atomgradient.com](https://atomgradient.com) · 🛠️ [Developers Portal](https://www.atomgradient.com/en/developers) ([中文](https://www.atomgradient.com/zh/developers)) · 🤗 [Hugging Face Models](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) · 📄 [Next-Gen NI Whitepaper](https://atomgradient.github.io/whitepapers/neural-imprint/en/) ([中文](https://atomgradient.github.io/whitepapers/neural-imprint/))
 
 ---
 
-## Products
+## Chronos Stack (`v0.6.15`)
 
-The Edge stack — everything you need to build, optimize, and ship on-device AI apps on Apple Silicon.
+Two decoupled native C/C++ engines — adopt local continual-learning memory standalone with **any cloud or local LLM**, run **4-modality local inference**, or fuse both through signed `.v9rk` manifold bridges.
 
-| Layer | Repo | What it does |
-|-------|------|-------------|
-| **Engine** | [**edge-engine**](https://github.com/AtomGradient/edge-engine) | Native Metal inference runtime — LLM, VLM, ASR, TTS on Apple Silicon |
-| **SDK** | [**edge-kit**](https://github.com/AtomGradient/edge-kit) | Swift SDK — load models, stream tokens, manage memory, mesh devices |
-| **Learning** | [**edge-halo**](https://github.com/AtomGradient/edge-halo-binary) | On-device self-learning — models grow with you, data never leaves the device |
-| **App Template** | [**edge-scaffold**](https://github.com/AtomGradient/edge-scaffold) | iOS app scaffold — import EdgeKit, customize, ship to App Store |
-| **Workbench** | [**edge-studio**](https://github.com/AtomGradient/edge-studio) | Python CLI + web UI — analyze, optimize, benchmark, export models |
+| Layer | Repo / Package | What it does |
+|-------|----------------|--------------|
+| **SDK, CLI & Scaffolds** | [**chronos-kit**](https://github.com/AtomGradient/chronos-kit) | Unified 6-platform C/C++ Dual SDK (`libchronos_learn` + `libchronos_infer`), Python & Apple SwiftPM (`ChronosLearnKit` / `ChronosInferKit` / `ChronosKit`), zero-account `chronos-cli`, and Apple / Android / HarmonyOS app scaffolds |
+| **Continual Memory** | [**chronos-learn**](https://pypi.org/project/chronos-learn/) | Zero-inference-dependency memory kernel (`12–17 MB` RAM, `< 0.55 ms` CPU write, instant fact override, counterfactual retraction, `64–320 KB` encrypted portable snapshots + `100K`-entry paged cold store) for **any cloud API or local model** |
+| **4-Modality Runtime** | [**chronos-infer**](https://pypi.org/project/chronos-infer/) | Native local runtime for **LLM, VLM, ASR & streaming TTS** across Apple Metal, Intel OpenVINO, NVIDIA CUDA, ARMv8 NEON & edge NPUs |
+| **13 Unlocked Models** | [**Qwen3.5_Chronos_V0.6.15**](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) | 13 pre-quantized 4-modality models (`0.8B`–`9B` LLM/VLM + `0.6B` ASR/TTS in `safetensors` & `OpenVINO INT4/INT8`) paired with signed `.v9rk` continual-learning bridges |
+| **Homebrew Tap** | [**homebrew-tap**](https://github.com/AtomGradient/homebrew-tap) | Official macOS & Linux formula (`brew install atomgradient/tap/chronos`) |
+| **Whitepapers** | [**whitepapers**](https://github.com/AtomGradient/whitepapers) | *Next-Generation Neural Imprint (NI)* architecture & multi-domain continual-learning evidence |
 
+```text
+Applications, Cloud Agents & Edge Devices
+  ├── Any Cloud / On-Prem LLM (OpenAI · Claude · Qwen · DeepSeek · vLLM) ──► chronos-learn
+  └── Local 4-Modality Brain  (LLM · VLM · ASR · Streaming TTS)
+        ├── libchronos_infer  (Apple Metal · Intel OpenVINO · NVIDIA CUDA · ARM NEON · NPU)
+        │         ▲  signed .v9rk manifold bridge (Split-Prefill / continuous hidden coupling)
+        └── libchronos_learn  (Hot H + Paged Cold C + Bitemporal Ledger · 64–320 KB portable vault)
 ```
-edge-studio (optimize & export)
-    ↓
-edge-scaffold (iOS app template)
-    ├── edge-kit (Swift SDK)
-    │     └── edge-engine (Metal inference)
-    └── edge-halo (on-device learning, binary)
-```
+
+---
+
+## Quickstart
 
 ```bash
-# Get started
-pip install edge-studio           # Python workbench
-edge demo chat                    # Try on-device chat
+# macOS / Linux — C/C++ Dual SDK + zero-account chronos-cli
+curl -fsSL https://github.com/AtomGradient/chronos-kit/releases/latest/download/install.sh | sh
+
+# Homebrew (macOS arm64 / Linux x86_64 & arm64)
+brew install atomgradient/tap/chronos
+
+# Python (macOS arm64 · Linux x86_64/arm64 · Windows x86_64)
+python -m pip install chronos-infer==0.6.15 chronos-learn==0.6.15
+
+# 5-second zero-account continual-learning walkthrough
+chronos-cli demo
+```
+
+```python
+# Python — Local continual-learning memory + native Qwen3.5-Chronos-0.8B-4bit inference
+from chronos_learn import from_pretrained
+from chronos_infer import ChronosBrain
+
+ref = from_pretrained("Qwen3.5-Chronos-0.8B-4bit", allow_network=True)
+with ChronosBrain.open(str(ref.model_dir), v9rk_path=str(ref.v9rk_path), state_dir="./mem") as brain:
+    brain.remember("API gateway port moved from 8080 to 9443.", topic="gateway")
+    print(brain.ask("What is the current API gateway port?").answer)
 ```
 
 ```swift
-// Swift — 5 lines to on-device LLM
-import EdgeInference
-let engine = LLMEngine()
-try await engine.loadLocal(directory: modelURL)
-for try await chunk in engine.generate(messages: [.user("Hello")]) {
-    print(chunk.text, terminator: "")
-}
+// SwiftPM — .package(url: "https://github.com/AtomGradient/chronos-kit.git", from: "0.6.15")
+import ChronosLearnKit
+
+let mem = try ChronosMemory(stateDir: "./mem", tier: .pro)
+try mem.remember("Lab-7 freezer setpoint is -80C.", topic: "lab7")
+print(try mem.ask("What is the Lab-7 freezer setpoint?").capsule)
 ```
 
 ---
 
-## Research & Tools
+## Verified Across 27 Heterogeneous Devices
 
-[speculative-moe-research](https://github.com/AtomGradient/speculative-moe-research) · [apple-silicon-llm-inference](https://github.com/AtomGradient/apple-silicon-llm-inference) · [Prism](https://github.com/AtomGradient/Prism) · [hybird-batch-prefill-on-ane](https://github.com/AtomGradient/hybird-batch-prefill-on-ane) · [hybrid-ane-mlx-bench](https://github.com/AtomGradient/hybrid-ane-mlx-bench) · [swift-qwen3-tts](https://github.com/AtomGradient/swift-qwen3-tts) · [swift-gemma-cli](https://github.com/AtomGradient/swift-gemma-cli) · [OptMLX](https://github.com/AtomGradient/OptMLX) · [Vanilla](https://github.com/AtomGradient/Vanilla)
+- **Apple Silicon**: Mac (`M1–M4`), iPhone & iPad (`A12–A19`, 200-turn `9B` continual dialogue within `6 GB` RAM), and Apple Watch (`watchOS` `~15 MB` standalone memory engine)
+- **Windows & Linux AI PCs**: Intel Core Ultra CPU + Arc iGPU (`OpenVINO INT4/INT8`, `0.37 s` streaming TTS first audio, `0.45 s` `9B` TTFT) & NVIDIA CUDA GPU workstations/servers
+- **Mobile & Smart Wearables**: Android (`Snapdragon` / `Dimensity`), native HarmonyOS (`Kirin`), and **Rokid Glass 3** AI Smart Glasses (first-person visual/voice memory + encrypted phone relay)
+- **Robotics, Dual-NPU Boxes & Ultra-Light Nodes**: Rockchip `RK3576 + RK1828` dual-NPU boxes, Horizon `Sunrise X3` robotics boards, Synology ARM NAS (`968 MB` RAM), and 32-bit ARMv7 edge terminals
 
 ---
 
-<sub>© 2026 AtomGradient · Products and research open-source under MIT</sub>
+## Research & Open-Source Tools
+
+- **Continual Learning & Architecture**: [whitepapers](https://github.com/AtomGradient/whitepapers) · [Prism](https://github.com/AtomGradient/Prism)
+- **Silicon & Inference Systems**: [speculative-moe-research](https://github.com/AtomGradient/speculative-moe-research) · [apple-silicon-llm-inference](https://github.com/AtomGradient/apple-silicon-llm-inference) · [hybrid-ane-mlx-bench](https://github.com/AtomGradient/hybrid-ane-mlx-bench) · [hybird-batch-prefill-on-ane](https://github.com/AtomGradient/hybird-batch-prefill-on-ane) · [MLXLayerStream](https://github.com/AtomGradient/MLXLayerStream) · [OptMLX](https://github.com/AtomGradient/OptMLX) · [bandwidth](https://github.com/AtomGradient/bandwidth)
+- **Multimodal, Apps & Agent Tooling**: [swift-qwen3-tts](https://github.com/AtomGradient/swift-qwen3-tts) · [Swing](https://github.com/AtomGradient/Swing) · [Vanilla](https://github.com/AtomGradient/Vanilla) · [PingAgent](https://github.com/AtomGradient/PingAgent) · [whisper-mps](https://github.com/AtomGradient/whisper-mps)
+
+---
+
+<sub>© 2026 AtomGradient (质子梯度) · Chronos SDK & CLI licensed under Apache-2.0 · Research & tools open-source under Apache-2.0 / MIT</sub>
