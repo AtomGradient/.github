@@ -74,7 +74,7 @@ print(try mem.ask("What is the Lab-7 freezer setpoint?").capsule)
 
 ## Verified Across 27 Heterogeneous Devices
 
-- **Apple Silicon**: Mac (`M1–M4`), iPhone & iPad (`A12–A19`, 200-turn `9B` continual dialogue within `6 GB` RAM), and Apple Watch (`watchOS` `~15 MB` standalone memory engine)
+- **Apple Silicon**: Mac (`M1–M6`), iPhone & iPad (`A12–A19`, 200-turn `9B` continual dialogue within `6 GB` RAM), and Apple Watch (`watchOS` `~15 MB` standalone memory engine)
 - **Windows & Linux AI PCs**: Intel Core Ultra CPU + Arc iGPU (`OpenVINO INT4/INT8`, `0.37 s` streaming TTS first audio, `0.45 s` `9B` TTFT) & NVIDIA CUDA GPU workstations/servers
 - **Mobile & Smart Wearables**: Android (`Snapdragon` / `Dimensity`), native HarmonyOS (`Kirin`), and **Rokid Glass 3** AI Smart Glasses (first-person visual/voice memory + encrypted phone relay)
 - **Robotics, Dual-NPU Boxes & Ultra-Light Nodes**: Rockchip `RK3576 + RK1828` dual-NPU boxes, Horizon `Sunrise X3` robotics boards, Synology ARM NAS (`968 MB` RAM), and 32-bit ARMv7 edge terminals
