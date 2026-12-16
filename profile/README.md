@@ -6,21 +6,22 @@
 
 **AI Models That Grow for You.** A model born for you. No matter how time passes or the world changes, it is your most faithful companion — facing the world as you do, learning and growing together across sessions, model upgrades, and devices, while keeping your sovereign memory encrypted under your control.
 
-🌐 [atomgradient.com](https://atomgradient.com) · 🛠️ [Developers Portal](https://www.atomgradient.com/en/developers) ([中文](https://www.atomgradient.com/zh/developers)) · 🤗 [Hugging Face Models](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) · 📄 [Next-Gen NI Whitepaper](https://atomgradient.github.io/whitepapers/neural-imprint/en/) ([中文](https://atomgradient.github.io/whitepapers/neural-imprint/))
+🌐 [atomgradient.com](https://atomgradient.com) · 🛠️ [Developers Portal](https://www.atomgradient.com/en/developers) ([中文](https://www.atomgradient.com/zh/developers)) · 🤗 [Qwen3.5-Chronos](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) · [Gemma-4-Chronos](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) · 📄 [Next-Gen NI Whitepaper](https://atomgradient.github.io/whitepapers/neural-imprint/en/) ([中文](https://atomgradient.github.io/whitepapers/neural-imprint/))
 
 ---
 
-## Chronos Stack (`v0.6.15`)
+## Chronos Stack (`v0.6.16`)
 
-Two decoupled native C/C++ engines — adopt local continual-learning memory standalone with **any cloud or local LLM**, run **4-modality local inference**, or fuse both through signed `.v9rk` manifold bridges.
+Two decoupled native C/C++ engines — adopt local continual-learning memory standalone with **any cloud or local LLM**, run **4-modality local inference**, or fuse both through signed `.v9rk` manifold bridges and the shared `.v9ek` epistemic fast kernel.
 
 | Layer | Repo / Package | What it does |
 |-------|----------------|--------------|
-| **SDK, CLI & Scaffolds** | [**chronos-kit**](https://github.com/AtomGradient/chronos-kit) | Unified 6-platform C/C++ Dual SDK (`libchronos_learn` + `libchronos_infer`), Python & Apple SwiftPM (`ChronosLearnKit` / `ChronosInferKit` / `ChronosKit`), zero-account `chronos-cli`, and Apple / Android / HarmonyOS app scaffolds |
+| **SDK, CLI & Scaffolds** | [**chronos-kit**](https://github.com/AtomGradient/chronos-kit) | Unified 8-platform C/C++ Dual SDK (`libchronos_learn` + `libchronos_infer` across macOS, iOS, watchOS, Windows, Linux OpenVINO, **NVIDIA CUDA `sm_75–sm_90`**, Linux ARM64 & **Android `arm64-v8a`**), Python & Apple SwiftPM (`ChronosLearnKit` / `ChronosInferKit` / `ChronosKit`), zero-account `chronos-cli`, and Apple / Android / HarmonyOS app scaffolds |
 | **Continual Memory** | [**chronos-learn**](https://pypi.org/project/chronos-learn/) | Zero-inference-dependency memory kernel (`12–17 MB` RAM, `< 0.55 ms` CPU write, instant fact override, counterfactual retraction, `64–320 KB` encrypted portable snapshots + `100K`-entry paged cold store) for **any cloud API or local model** |
-| **4-Modality Runtime** | [**chronos-infer**](https://pypi.org/project/chronos-infer/) | Native local runtime for **LLM, VLM, ASR & streaming TTS** across Apple Metal, Intel OpenVINO, NVIDIA CUDA, ARMv8 NEON & edge NPUs |
-| **13 Unlocked Models** | [**Qwen3.5_Chronos_V0.6.15**](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) | 13 pre-quantized 4-modality models (`0.8B`–`9B` LLM/VLM + `0.6B` ASR/TTS in `safetensors` & `OpenVINO INT4/INT8`) paired with signed `.v9rk` continual-learning bridges |
+| **4-Modality Runtime** | [**chronos-infer**](https://pypi.org/project/chronos-infer/) | Native local runtime for **LLM, VLM, ASR & streaming TTS** across Apple Metal, Intel OpenVINO, NVIDIA CUDA (`sm_75–sm_90`), Android/Linux ARMv8 NEON & edge NPUs |
+| **17 Unlocked Models** | [**Qwen3.5-Chronos**](https://huggingface.co/collections/AtomGradient/qwen35-chronos-v0615-6b2152963c143dbe89a0e333) · [**Gemma-4-Chronos**](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) | 17 pre-quantized models: 14 Qwen3.5 LLM/VLM/ASR/TTS (`0.8B`–`9B` in `safetensors` & `OpenVINO INT4/INT8`) + 3 cross-family **Gemma 4** (`E2B`, `E4B`, `26B-A4B MoE`) sharing the same 256-D `.v9rk` manifold |
 | **Homebrew Tap** | [**homebrew-tap**](https://github.com/AtomGradient/homebrew-tap) | Official macOS & Linux formula (`brew install atomgradient/tap/chronos`) |
+| **Sample App** | [**chronos-watch-health**](https://github.com/AtomGradient/chronos-watch-health) | Apple Watch + iPhone on-device continual-learning health memory companion powered by `ChronosLearnKit` |
 | **Whitepapers** | [**whitepapers**](https://github.com/AtomGradient/whitepapers) | *Next-Generation Neural Imprint (NI)* architecture & multi-domain continual-learning evidence |
 
 ```text
@@ -44,7 +45,7 @@ curl -fsSL https://github.com/AtomGradient/chronos-kit/releases/latest/download/
 brew install atomgradient/tap/chronos
 
 # Python (macOS arm64 · Linux x86_64/arm64 · Windows x86_64)
-python -m pip install chronos-infer==0.6.15 chronos-learn==0.6.15
+python -m pip install chronos-infer==0.6.16 chronos-learn==0.6.16
 
 # 5-second zero-account continual-learning walkthrough
 chronos-cli demo
@@ -62,7 +63,7 @@ with ChronosBrain.open(str(ref.model_dir), v9rk_path=str(ref.v9rk_path), state_d
 ```
 
 ```swift
-// SwiftPM — .package(url: "https://github.com/AtomGradient/chronos-kit.git", from: "0.6.15")
+// SwiftPM — .package(url: "https://github.com/AtomGradient/chronos-kit.git", from: "0.6.16")
 import ChronosLearnKit
 
 let mem = try ChronosMemory(stateDir: "./mem", tier: .pro)
@@ -75,8 +76,8 @@ print(try mem.ask("What is the Lab-7 freezer setpoint?").capsule)
 ## Verified Across 27 Heterogeneous Devices
 
 - **Apple Silicon**: Mac (`M1–M6`), iPhone & iPad (`A12–A19`, 200-turn `9B` continual dialogue within `6 GB` RAM), and Apple Watch (`watchOS` `~15 MB` standalone memory engine)
-- **Windows & Linux AI PCs**: Intel Core Ultra CPU + Arc iGPU (`OpenVINO INT4/INT8`, `0.37 s` streaming TTS first audio, `0.45 s` `9B` TTFT) & NVIDIA CUDA GPU workstations/servers
-- **Mobile & Smart Wearables**: Android (`Snapdragon` / `Dimensity`), native HarmonyOS (`Kirin`), and **Rokid Glass 3** AI Smart Glasses (first-person visual/voice memory + encrypted phone relay)
+- **Windows & Linux AI PCs & GPU Servers**: Intel Core Ultra CPU + Arc iGPU (`OpenVINO INT4/INT8`, `0.37 s` streaming TTS first audio, `0.45 s` `9B` TTFT) & prebuilt **NVIDIA CUDA (`linux-x86_64-cuda`, `sm_75–sm_90`)** GPU workstations/servers
+- **Mobile & Smart Wearables**: Prebuilt **Android (`android-arm64-v8a`)** dual `.so` + JNI (`Snapdragon` / `Dimensity`), native HarmonyOS (`Kirin`), and **Rokid Glass 3** AI Smart Glasses (first-person visual/voice memory + encrypted phone relay)
 - **Robotics, Dual-NPU Boxes & Ultra-Light Nodes**: Rockchip `RK3576 + RK1828` dual-NPU boxes, Horizon `Sunrise X3` robotics boards, Synology ARM NAS (`968 MB` RAM), and 32-bit ARMv7 edge terminals
 
 ---
