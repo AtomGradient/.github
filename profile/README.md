@@ -6,7 +6,7 @@
 
 **AI Models That Grow for You.** Local memory and multimodal inference built to persist across sessions, model upgrades, and heterogeneous devices while keeping user data encrypted under local device control.
 
-🌐 [atomgradient.com](https://atomgradient.com) · 🛠️ [Developers Portal](https://www.atomgradient.com/en/developers) ([中文](https://www.atomgradient.com/zh/developers)) · 🤗 [Qwen3.5-Chronos](https://huggingface.co/collections/AtomGradient/qwen35-chronos-6b2152963c143dbe89a0e333) · [Gemma-4-Chronos](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) · 🟣 [ModelScope (魔搭)](https://modelscope.cn/organization/AtomGradIent) · 📄 [Next-Gen NI Whitepaper](https://atomgradient.github.io/whitepapers/neural-imprint/en/) ([中文](https://atomgradient.github.io/whitepapers/neural-imprint/))
+🌐 [atomgradient.com](https://atomgradient.com) · 🛠️ [Developers Portal](https://www.atomgradient.com/en/developers) ([中文](https://www.atomgradient.com/zh/developers)) · 🤗 [Qwen3.5-Chronos](https://huggingface.co/collections/AtomGradient/qwen35-chronos-6b2152963c143dbe89a0e333) · [Gemma-4-Chronos](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) · <a href="https://modelscope.cn/organization/AtomGradIent"><img src="https://raw.githubusercontent.com/AtomGradient/.github/main/profile/modelscope-logo.svg" height="16" align="absmiddle" alt="ModelScope" /></a> [ModelScope (魔搭)](https://modelscope.cn/organization/AtomGradIent) · 📄 [Next-Gen NI Whitepaper](https://atomgradient.github.io/whitepapers/neural-imprint/en/) ([中文](https://atomgradient.github.io/whitepapers/neural-imprint/))
 
 ---
 
