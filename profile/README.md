@@ -10,7 +10,7 @@
 
 ---
 
-## Chronos Stack (`v0.6.16`)
+## Chronos Stack (`v0.6.17`)
 
 Two decoupled native C/C++ engines — adopt local continual-learning memory standalone with **any cloud or local LLM**, run **4-modality local inference**, or pair both for cross-model memory continuity.
 
@@ -19,7 +19,7 @@ Two decoupled native C/C++ engines — adopt local continual-learning memory sta
 | **SDK, CLI & Scaffolds** | [**chronos-kit**](https://github.com/AtomGradient/chronos-kit) | Unified 8-platform C/C++ Dual SDK (`libchronos_learn` + `libchronos_infer` across macOS, iOS, watchOS, Windows, Linux OpenVINO, **NVIDIA CUDA `sm_75–sm_90`**, Linux ARM64 & **Android `arm64-v8a`**), Python & Apple SwiftPM (`ChronosLearnKit` / `ChronosInferKit` / `ChronosKit`), zero-account `chronos-cli`, and Apple / Android / HarmonyOS app scaffolds |
 | **Continual Memory** | [**chronos-learn**](https://pypi.org/project/chronos-learn/) | Zero-inference-dependency memory kernel (`12–17 MB` RAM, `< 0.55 ms` CPU write, instant fact override, record deletion, `64–320 KB` encrypted portable snapshots + `100K`-entry paged archive) for **any cloud API or local model** |
 | **4-Modality Runtime** | [**chronos-infer**](https://pypi.org/project/chronos-infer/) | Native local runtime for **LLM, VLM, ASR & streaming TTS** across Apple Metal, Intel OpenVINO, NVIDIA CUDA (`sm_75–sm_90`), Android/Linux ARMv8 NEON & edge NPUs |
-| **24 Open Models** | [**Qwen3.5-Chronos**](https://huggingface.co/collections/AtomGradient/qwen35-chronos-6b2152963c143dbe89a0e333) · [**Gemma-4-Chronos**](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) · [**ModelScope**](https://modelscope.cn/organization/AtomGradIent) | 24 pre-quantized models on Hugging Face & ModelScope (`CHRONOS_MODEL_MIRROR=modelscope` for Mainland China): 16 Qwen3.5 / Qwen3.8 LLM/VLM/ASR/TTS (`0.8B`–`9B` in `safetensors` & `OpenVINO INT4/INT8`, plus `Qwen3.8-Chronos-27B-8bit` & `Qwen3.8-Chronos-27B-VLM-8bit`) + 8 cross-family **Gemma 4** (`E2B`, `E4B`, `26B-A4B MoE`, `31B` — full LLM & VLM pairs) with cross-family memory continuity |
+| **26 Open Models** | [**Qwen3.5-Chronos**](https://huggingface.co/collections/AtomGradient/qwen35-chronos-6b2152963c143dbe89a0e333) · [**Gemma-4-Chronos**](https://huggingface.co/collections/AtomGradient/gemma-4-chronos-6b22aa47c9a22ef7bb2872b4) · [**ModelScope**](https://modelscope.cn/organization/AtomGradIent) | 26 pre-quantized models on Hugging Face & ModelScope (`CHRONOS_MODEL_MIRROR=modelscope` for Mainland China): 18 Qwen3.5 / Qwen3.8 LLM/VLM/ASR/TTS (`0.8B`–`9B` in `safetensors` & `OpenVINO INT4/INT8` incl. `Qwen3.5-Chronos-2B-VLM-OpenVINO-INT4` & `Qwen3.5-Chronos-4B-VLM-OpenVINO-INT4`, plus `Qwen3.8-Chronos-27B-8bit` & `Qwen3.8-Chronos-27B-VLM-8bit`) + 8 cross-family **Gemma 4** (`E2B`, `E4B`, `26B-A4B MoE`, `31B` — full LLM & VLM pairs) with cross-family memory continuity |
 | **Homebrew Tap** | [**homebrew-tap**](https://github.com/AtomGradient/homebrew-tap) | Official macOS & Linux formula (`brew install atomgradient/tap/chronos`) |
 | **Sample Apps** | [**watch-health**](https://github.com/AtomGradient/chronos-watch-health) · [**jarvis**](https://github.com/AtomGradient/chronos-jarvis) · [**rokid-relay**](https://github.com/AtomGradient/chronos-rokid-relay) · [**office-hub**](https://github.com/AtomGradient/chronos-office-hub) | Four standalone open-source reference applications across watchOS/iOS, macOS Apple Metal, Android AR glasses + iPhone, and multi-camera macOS/Linux spatial hubs |
 | **Whitepapers** | [**whitepapers**](https://github.com/AtomGradient/whitepapers) | *Next-Generation Neural Imprint (NI)* architecture & multi-domain continual-learning evidence |
@@ -58,7 +58,7 @@ curl -fsSL https://github.com/AtomGradient/chronos-kit/releases/latest/download/
 brew install atomgradient/tap/chronos
 
 # Python (macOS arm64 · Linux x86_64/arm64 · Windows x86_64)
-python -m pip install chronos-infer==0.6.16 chronos-learn==0.6.16
+python -m pip install chronos-infer==0.6.17 chronos-learn==0.6.17
 
 # Mainland China mirror (ModelScope — https://modelscope.cn/organization/AtomGradIent)
 export CHRONOS_MODEL_MIRROR=modelscope
@@ -79,7 +79,7 @@ with ChronosBrain.open(str(ref.model_dir), state_dir="./mem") as brain:
 ```
 
 ```swift
-// SwiftPM — .package(url: "https://github.com/AtomGradient/chronos-kit.git", from: "0.6.16")
+// SwiftPM — .package(url: "https://github.com/AtomGradient/chronos-kit.git", from: "0.6.17")
 import ChronosLearnKit
 
 let mem = try ChronosMemory(stateDir: "./mem", tier: .pro)
